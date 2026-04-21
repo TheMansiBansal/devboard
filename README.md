@@ -2,9 +2,6 @@
 
 A minimal, terminal-inspired developer dashboard built with **pure HTML, CSS, and JavaScript** — zero frameworks, zero dependencies (except two Google Fonts).
 
-![DevBoard Preview](assets/preview.png)
-> *(Take a screenshot and save it as `assets/preview.png` to show here)*
-
 ---
 
 ## ✨ Features
@@ -14,60 +11,46 @@ A minimal, terminal-inspired developer dashboard built with **pure HTML, CSS, an
 | ⏱ **Live Clock** | Shows local time, date, and timezone |
 | 🐙 **GitHub Stats** | Fetches your public profile + top repos via GitHub's free API |
 | 🍅 **Pomodoro Timer** | 25/5 work-break cycle with animated SVG ring |
-| 🔗 **Quick Links** | Customisable launcher for your most-visited dev sites |
+| 🔗 **Quick Links** | One-click launcher for your most-visited dev sites |
 | 📝 **Scratchpad** | Persistent notes saved to `localStorage` |
-| 🔥 **Activity Heatmap** | 90-day activity grid (demo data — extendable) |
+| 🔥 **LeetCode Heatmap** | Real 90-day submission activity pulled from your LeetCode profile |
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Clone the repo
+### Option A — Try it instantly (no setup)
+Visit the live site: **[yourusername.github.io/devboard](https://yourusername.github.io/devboard)**
+
+On your first visit, a setup modal will appear asking for:
+- Your name
+- GitHub username
+- LeetCode username
+- Role / title (optional)
+
+Fill it in once — the dashboard loads with your real data and remembers you on every future visit. Nothing is sent to any server; everything is saved in your browser's `localStorage`.
+
+### Option B — Run locally
 ```bash
 git clone https://github.com/YOUR_USERNAME/devboard.git
 cd devboard
-```
 
-### 2. Personalise `config.json`
-```json
-{
-  "name": "Your Name",
-  "github_username": "yourusername",
-  "title": "Software Engineer",
-  "theme": "dark",
-  "quicklinks": [
-    { "label": "LeetCode",  "url": "https://leetcode.com",  "icon": "⚡" },
-    { "label": "GitHub",    "url": "https://github.com",    "icon": "🐙" }
-  ],
-  "pomodoro": {
-    "work_minutes": 25,
-    "break_minutes": 5
-  }
-}
-```
-
-### 3. Open in browser
-Just open `index.html` directly in your browser — no build step, no server needed.
-
-Or run a quick local server:
-```bash
-# Python
+# Open index.html directly in your browser, or use a local server:
 python3 -m http.server 3000
-
-# Node
-npx serve .
 ```
+
+Then open `http://localhost:3000` and fill in the setup modal.
 
 ---
 
-## 🌐 Deploy (free)
+## 🌐 How it works
 
-**GitHub Pages** (recommended):
-1. Push this repo to GitHub
-2. Go to **Settings → Pages → Source → main branch**
-3. Your dashboard is live at `https://yourusername.github.io/devboard`
+No config files to edit, no accounts to create, no backend.
 
-The URL `?theme=dark&user=yourusername` can be used to share personalised versions.
+1. On **first visit** → a modal asks for your GitHub and LeetCode usernames
+2. Answers are saved to **`localStorage`** (browser-side storage, persists across sessions)
+3. On **every return visit** → modal is skipped, dashboard loads instantly with your data
+4. Use the **"✎ edit profile"** button in the header to update your details anytime
 
 ---
 
@@ -75,15 +58,16 @@ The URL `?theme=dark&user=yourusername` can be used to share personalised versio
 
 - **HTML5** — semantic structure
 - **CSS3** — CSS Grid, custom properties (variables), keyframe animations
-- **Vanilla JavaScript** — `fetch` API, `localStorage`, `setInterval`, DOM manipulation
-- **GitHub REST API** — public, no authentication required
+- **Vanilla JavaScript** — `fetch`, `localStorage`, `setInterval`, DOM manipulation
+- **GitHub REST API** — free public API, no key required
+- **LeetCode API** — via [alfa-leetcode-api](https://github.com/alfaarghya/alfa-leetcode-api), a free community proxy
 - **JetBrains Mono + Syne** — Google Fonts
 
 ---
 
 ## 💡 Why I built this
 
-I wanted a single tab I could open every morning that shows my GitHub activity, lets me start a Pomodoro, and quick-launches my most-used tools — without any bloated app or browser extension. Building it in vanilla JS also let me practise DOM APIs and the Fetch API without a framework hiding the details.
+I wanted a single tab I could open every morning that shows my GitHub activity, lets me start a Pomodoro, and quick-launches my most-used tools — without any bloated app or browser extension. Building it in vanilla JS also let me practise DOM APIs, the Fetch API, and browser storage without a framework hiding the details.
 
 ---
 
@@ -91,12 +75,9 @@ I wanted a single tab I could open every morning that shows my GitHub activity, 
 
 ```
 devboard/
-├── index.html      # Structure / layout
-├── style.css       # All styling (CSS variables for theming)
-├── script.js       # All logic (clock, GitHub, Pomodoro, etc.)
-├── config.json     # User-editable settings
-└── assets/
-    └── preview.png # Screenshot for README
+├── index.html   # Structure and layout
+├── style.css    # All styling (CSS variables, Grid, animations)
+└── script.js    # All logic (onboarding, clock, GitHub, Pomodoro, heatmap)
 ```
 
 ---
