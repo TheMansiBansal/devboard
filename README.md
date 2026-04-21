@@ -1,10 +1,10 @@
-# 🖥️ DevBoard
+# DevBoard - Mansi Bansal
 
-A minimal, terminal-inspired developer dashboard built with **pure HTML, CSS, and JavaScript** — zero frameworks, zero dependencies (except two Google Fonts).
+A minimal, terminal-inspired developer dashboard built with **pure HTML, CSS, and JavaScript** — zero frameworks, zero dependencies {except two Google Fonts :) }.
 
 ---
 
-## ✨ Features
+## Features
 
 | Widget | What it does |
 |---|---|
@@ -17,10 +17,10 @@ A minimal, terminal-inspired developer dashboard built with **pure HTML, CSS, an
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Option A — Try it instantly (no setup)
-Visit the live site: **[yourusername.github.io/devboard](https://yourusername.github.io/devboard)**
+Visit the live site: **[https://themansibansal.github.io/devboard/](https://themansibansal.github.io/devboard/)**
 
 On your first visit, a setup modal will appear asking for:
 - Your name
@@ -43,7 +43,7 @@ Then open `http://localhost:3000` and fill in the setup modal.
 
 ---
 
-## 🌐 How it works
+## How it works
 
 No config files to edit, no accounts to create, no backend.
 
@@ -54,7 +54,7 @@ No config files to edit, no accounts to create, no backend.
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - **HTML5** — semantic structure
 - **CSS3** — CSS Grid, custom properties (variables), keyframe animations
@@ -65,23 +65,12 @@ No config files to edit, no accounts to create, no backend.
 
 ---
 
-## 💡 Why I built this
+## Why I built this
 
 I wanted a single tab I could open every morning that shows my GitHub activity, lets me start a Pomodoro, and quick-launches my most-used tools — without any bloated app or browser extension. Building it in vanilla JS also let me practise DOM APIs, the Fetch API, and browser storage without a framework hiding the details.
 
 ---
 
-## 📁 Project Structure
-
-```
-devboard/
-├── index.html   # Structure and layout
-├── style.css    # All styling (CSS variables, Grid, animations)
-└── script.js    # All logic (onboarding, clock, GitHub, Pomodoro, heatmap)
-```
-
----
-
-## 📄 License
+## License
 
 MIT — free to use and modify.
