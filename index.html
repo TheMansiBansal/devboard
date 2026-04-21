@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevBoard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       ONBOARDING MODAL
+       Shown only on first visit (or when user clicks "edit profile").
+       JS reads the inputs and saves them to localStorage.
+       localStorage is like a mini key-value database in the browser.
+       Data persists even after the tab is closed.
+  ══════════════════════════════════════════════ -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-logo">dev<span>/</span>board</div>
+      <p class="modal-sub">Your personal developer dashboard. Set up once, works forever.</p>
+
+      <div class="modal-field">
+        <label class="modal-label" for="input-name">Your Name</label>
+        <input class="modal-input" id="input-name" type="text" placeholder="e.g. Arjun Sharma" autocomplete="off"/>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="input-github">GitHub Username</label>
+        <input class="modal-input" id="input-github" type="text" placeholder="e.g. arjunsharma" autocomplete="off"/>
+        <span class="modal-hint">Fetches your repos &amp; stats (free public API, no key needed)</span>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="input-leetcode">LeetCode Username</label>
+        <input class="modal-input" id="input-leetcode" type="text" placeholder="e.g. arjunsharma" autocomplete="off"/>
+        <span class="modal-hint">Powers the activity heatmap</span>
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="input-title">Role / Title <span style="opacity:0.5">(optional)</span></label>
+        <input class="modal-input" id="input-title" type="text" placeholder="e.g. CS Student @ IIT" autocomplete="off"/>
+      </div>
+
+      <button class="modal-btn" onclick="saveProfile()">Launch Dashboard →</button>
+      <p class="modal-footer">Everything saved locally in your browser. Nothing sent to any server.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN DASHBOARD
+  ══════════════════════════════════════════════ -->
+  <div class="dashboard" id="dashboard">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">dev<span>/</span>board</div>
+        <div class="user-pill" id="header-name">loading...</div>
+      </div>
+      <div class="header-right" style="display:flex;align-items:center;gap:12px;">
+        <span id="header-title" style="font-size:13px;color:var(--text-dim);"></span>
+        <button class="btn" style="font-size:11px;padding:4px 10px;" onclick="openModal()">✎ edit profile</button>
+      </div>
+    </header>
+
+    <!-- ── CLOCK ── -->
+    <div class="card clock-card">
+      <div class="card-label">⏱ local time</div>
+      <div id="clock-time">--:--:--</div>
+      <div id="clock-date">---</div>
+      <div id="clock-timezone">---</div>
+    </div>
+
+    <!-- ── GITHUB ── -->
+    <div class="card github-card">
+      <div class="card-label">🐙 github activity</div>
+      <div class="gh-profile">
+        <div class="gh-avatar-placeholder" id="gh-avatar-wrap">👤</div>
+        <div>
+          <div class="gh-name" id="gh-name">Loading...</div>
+          <div class="gh-handle" id="gh-handle">@username</div>
+        </div>
+      </div>
+      <div class="gh-stats">
+        <div class="gh-stat"><div class="gh-stat-value" id="gh-repos-count">--</div><div class="gh-stat-label">Repos</div></div>
+        <div class="gh-stat"><div class="gh-stat-value" id="gh-followers">--</div><div class="gh-stat-label">Followers</div></div>
+        <div class="gh-stat"><div class="gh-stat-value" id="gh-following">--</div><div class="gh-stat-label">Following</div></div>
+        <div class="gh-stat"><div class="gh-stat-value" id="gh-stars">--</div><div class="gh-stat-label">Stars</div></div>
+      </div>
+      <div class="gh-repos" id="gh-repo-list"></div>
+    </div>
+
+    <!-- ── POMODORO ── -->
+    <div class="card pomodoro-card">
+      <div class="card-label">🍅 pomodoro</div>
+      <div class="pomo-ring-wrap">
+        <svg class="pomo-svg" width="90" height="90" viewBox="0 0 90 90">
+          <circle class="pomo-bg" cx="45" cy="45" r="40"/>
+          <circle class="pomo-progress" id="pomo-ring" cx="45" cy="45" r="40"
+            stroke-dasharray="251.2" stroke-dashoffset="0"/>
+        </svg>
+        <div class="pomo-time-overlay" id="pomo-display">25:00</div>
+      </div>
+      <div class="pomo-status" id="pomo-status">ready to focus</div>
+      <div class="pomo-controls">
+        <button class="btn primary" id="pomo-btn" onclick="pomodoroToggle()">▶ start</button>
+        <button class="btn danger" onclick="pomodoroReset()">↺ reset</button>
+      </div>
+      <div class="pomo-sessions" id="pomo-sessions">Sessions today: 0</div>
+    </div>
+
+    <!-- ── QUICK LINKS ── -->
+    <div class="card links-card">
+      <div class="card-label">🔗 quick links</div>
+      <div class="links-grid" id="links-grid"></div>
+    </div>
+
+    <!-- ── SCRATCH PAD ── -->
+    <div class="card notes-card">
+      <div class="card-label">📝 scratchpad</div>
+      <textarea
+        class="notes-area"
+        id="notes"
+        placeholder="Type anything... notes, todos, ideas.&#10;Auto-saved to localStorage."
+        oninput="saveNotes()"
+      ></textarea>
+      <div class="notes-hint" id="notes-hint">auto-saved ✓</div>
+    </div>
+
+    <!-- ── LEETCODE HEATMAP ── -->
+    <div class="card streak-card">
+      <div class="card-label">🔥 leetcode activity heatmap</div>
+      <div class="streak-header">
+        <div>
+          <div class="streak-count" id="streak-number">0</div>
+          <div class="streak-label">day streak</div>
+        </div>
+        <div style="font-size:11px;color:var(--text-dim);text-align:right;line-height:2;">
+          <span style="display:inline-block;width:10px;height:10px;background:var(--border);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>none&nbsp;&nbsp;
+          <span style="display:inline-block;width:10px;height:10px;background:rgba(0,255,157,0.25);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>low&nbsp;&nbsp;
+          <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>high
+        </div>
+      </div>
+      <div class="activity-grid" id="activity-grid"></div>
+    </div>
+
+  </div><!-- end .dashboard -->
+
+  <script src="script.js"></script>
+</body>
+</html>

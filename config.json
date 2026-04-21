@@ -1,0 +1,19 @@
+{
+    "name": "Your Name",
+    "github_username": "yourusername",
+    "leetcode_username": "yourusername",
+    "title": "Software Engineer",
+    "theme": "dark",
+    "quicklinks": [
+      { "label": "LeetCode", "url": "https://leetcode.com", "icon": "⚡" },
+      { "label": "GitHub", "url": "https://github.com", "icon": "🐙" },
+      { "label": "MDN Docs", "url": "https://developer.mozilla.org", "icon": "📖" },
+      { "label": "Stack Overflow", "url": "https://stackoverflow.com", "icon": "🔍" },
+      { "label": "Excalidraw", "url": "https://excalidraw.com", "icon": "✏️" },
+      { "label": "Vercel", "url": "https://vercel.com", "icon": "▲" }
+    ],
+    "pomodoro": {
+      "work_minutes": 25,
+      "break_minutes": 5
+    }
+  }
